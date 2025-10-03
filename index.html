@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            height: 100vh;
+            overflow: hidden; /* No scrolling */
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: 150px 1fr;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #1992d4;
+            color: white;
+            padding: 20px;
+            grid-row: 1 / -1;
+        }
+
+        .dash {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .dash h4 {
+            font-size: 1.5rem;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-item h4 {
+            font-weight: normal;
+        }
+
+        /* Header */
+        .header {
+            background-color: white;
+            padding: 15px 40px;
+            display: grid;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+
+        .row1 {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search input {
+            width: 500px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            background-color: #e2e8f0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .row2 {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .buttons button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            background-color: #1992d4;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main {
+            background-color: #e2e8f0;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            height: calc(100vh - 150px); /* Fixed height */
+        }
+
+        /* Projects */
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 15px;
+            height: 100%;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid orange;
+        }
+
+        .card h4 {
+            margin-bottom: 10px;
+        }
+
+        .card .content {
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .icon button {
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* Right Sidebar */
+        .ann {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .one, .trending {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1;
+        }
+
+        .one h4, .trending h4 {
+            margin-bottom: 15px;
+        }
+
+        .site, .comm, .upd {
+            margin-bottom: 15px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 15px 0;
+        }
+
+        /* Trending */
+        .trending-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+        }
+
+        .trending-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trending-handle {
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .trending-project {
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        /* Simple colored circles for avatars */
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0b429;
+        }
+
+        .avatar.dog { background-color: #4CAF50; }
+        .avatar.alien { background-color: #9C27B0; }
+        .avatar.penguin { background-color: #2196F3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="dash">
+                <h4>Dashboard</h4>
+            </div>
+            
+            <div class="sidebar-item">
+                <h4>Home</h4>
+            </div>
+            <div class="sidebar-item">
+                <h4>Profile</h4>
+            </div>
+            <div class="sidebar-item">
+                <h4>Messages</h4>
+            </div>
+            <div class="sidebar-item">
+                <h4>History</h4>
+            </div>
+            <div class="sidebar-item">
+                <h4>Tasks</h4>
+            </div>
+            <div class="sidebar-item">
+                <h4>Communities</h4>
+            </div>
+            
+            <div style="margin-top: 30px;"></div>
+            
+            <div class="sidebar-item">
+                <h4>Settings</h4>
+            </div>
+            <div class="sidebar-item">
+                <h4>Support</h4>
+            </div>
+            <div class="sidebar-item">
+                <h4>Privacy</h4>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="row1">
+                <div class="search">
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="user-info">
+                    <div class="avatar"></div>
+                    <span>Morgan Oakley</span>
+                </div>
+            </div>
+
+            <div class="row2">
+                <div class="welcome">
+                    <div class="avatar"></div>
+                    <div>
+                        <p>Hi there,</p>
+                        <h3>Morgan Oakley (@morgan)</h3>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button>New</button>
+                    <button>Upload</button>
+                    <button>Share</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Projects -->
+            <div class="cards">
+                <div class="card">
+                    <h4>Super Cool Project</h4>
+                    <div class="content">
+                        Sed tempus ut lacus ut scelerisque. Suspendisse sollicitudin nibh erat, id facilisis felis accumsan nec.
+                    </div>
+                    <div class="icon">
+                        <button>⭐</button>
+                        <button>👁️</button>
+                        <button>🔀</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Less Cool Project</h4>
+                    <div class="content">
+                        Nullam condimentum ipsum ut lectus vehicula consectetur. Quisque sed dolor tincidunt, consectetur sapien et.
+                    </div>
+                    <div class="icon">
+                        <button>⭐</button>
+                        <button>👁️</button>
+                        <button>🔀</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Impossible App</h4>
+                    <div class="content">
+                        In hac habitasse platea dictumst. Vivamus dictum rutrum arcu, a placerat velit sagittis id.
+                    </div>
+                    <div class="icon">
+                        <button>⭐</button>
+                        <button>👁️</button>
+                        <button>🔀</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Easy Peasy App</h4>
+                    <div class="content">
+                        Etiam cursus eros ac efficitur fringilla. Vestibulum dignissim urna eget accumsan aliquam.
+                    </div>
+                    <div class="icon">
+                        <button>⭐</button>
+                        <button>👁️</button>
+                        <button>🔀</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Ad Blocker</h4>
+                    <div class="content">
+                        Quisque eget rutrum nisl. Nam augue justo, cursus vitae metus vel, pharetra hendrerit felis.
+                    </div>
+                    <div class="icon">
+                        <button>⭐</button>
+                        <button>👁️</button>
+                        <button>🔀</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Money Maker</h4>
+                    <div class="content">
+                        Praesent convallis, libero quis congue elementum, nunc ante faucibus sapien, ac scelerisque tortor purus.
+                    </div>
+                    <div class="icon">
+                        <button>⭐</button>
+                        <button>👁️</button>
+                        <button>🔀</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="ann">
+                <div class="one">
+                    <h4>Announcements</h4>
+                    <div class="site">
+                        <h4>Site Maintenance</h4>
+                        Vestibulum condimentum tellus lacus, in accumsan elit maximus ac...
+                    </div>
+                    <hr>
+                    <div class="comm">
+                        <h4>Community Share Day</h4>
+                        Nam vel lectus tincidunt, rutrum nulla eu, ornare libero...
+                    </div>
+                    <hr>
+                    <div class="upd">
+                        <h4>Updated Privacy Policy</h4>
+                        Phasellus efficitur nisi eget elit consectetur, eget condimentum ante auctor...
+                    </div>
+                </div>
+
+                <div class="trending">
+                    <h4>Trending</h4>
+                    <div class="trending-item">
+                        <div class="avatar dog"></div>
+                        <div class="trending-content">
+                            <span class="trending-handle">@tegan</span>
+                            <span class="trending-project">World Peace Builder</span>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="avatar"></div>
+                        <div class="trending-content">
+                            <span class="trending-handle">@morgan</span>
+                            <span class="trending-project">Super Cool Project</span>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="avatar alien"></div>
+                        <div class="trending-content">
+                            <span class="trending-handle">@kendall</span>
+                            <span class="trending-project">Life Changing App</span>
+                        </div>
+                    </div>
+                    <div class="trending-item">
+                        <div class="avatar penguin"></div>
+                        <div class="trending-content">
+                            <span class="trending-handle">@alex</span>
+                            <span class="trending-project">No Traffic Maker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
